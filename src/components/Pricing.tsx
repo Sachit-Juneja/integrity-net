@@ -32,8 +32,8 @@ export function Pricing() {
     <section id="pricing" className="py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Choose your right plan</h2>
-          <p className="text-foreground/70 text-lg">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4">Choose your right plan</h2>
+          <p className="text-[#0a0a0a]/70 text-lg md:text-xl">
             Flexible transparent pricing that scales with your autonomous agent fleets.
           </p>
         </div>
@@ -46,24 +46,24 @@ export function Pricing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className={`p-8 rounded-3xl flex flex-col ${
-                plan.highlight ? "bg-[#1a1a1a] border border-white/10" : "glass"
+              className={`p-8 rounded-3xl flex flex-col hover:-translate-y-1 transition-all duration-300 ${
+                plan.highlight ? "bg-[#121212] shadow-2xl" : "glass"
               }`}
             >
               <div className="mb-6">
-                <h3 className="text-xl font-bold">{plan.name}</h3>
-                <p className="text-foreground/50 text-sm mt-1">{plan.desc}</p>
+                <h3 className={`text-xl font-bold ${plan.highlight ? 'text-white' : 'text-[#0a0a0a]'}`}>{plan.name}</h3>
+                <p className={`text-sm mt-1 ${plan.highlight ? 'text-white/50' : 'text-[#0a0a0a]/50'}`}>{plan.desc}</p>
               </div>
               
               <div className="mb-8">
-                <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
-                <span className="text-foreground/50 text-sm">/month</span>
+                <span className={`text-4xl font-bold tracking-tight ${plan.highlight ? 'text-white' : 'text-[#0a0a0a]'}`}>{plan.price}</span>
+                <span className={`text-sm ${plan.highlight ? 'text-white/50' : 'text-[#0a0a0a]/50'}`}>/month</span>
               </div>
 
               <ul className="flex flex-col gap-4 mb-8 flex-1">
                 {plan.features.map(feat => (
-                  <li key={feat} className="flex items-center gap-3 text-sm text-foreground/80">
-                    <div className="w-5 h-5 rounded-full bg-neon-blue/20 flex items-center justify-center flex-shrink-0">
+                  <li key={feat} className={`flex items-center gap-3 text-sm ${plan.highlight ? 'text-white/80' : 'text-[#0a0a0a]/80'}`}>
+                    <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${plan.highlight ? 'bg-neon-blue/20' : 'bg-neon-blue/20'}`}>
                       <Check className="w-3 h-3 text-neon-blue" />
                     </div>
                     {feat}
@@ -75,7 +75,7 @@ export function Pricing() {
                 className={`w-full py-3 rounded-full font-bold transition-all text-sm ${
                   plan.highlight 
                     ? "bg-neon-blue text-[#121212] hover:bg-neon-blue/90" 
-                    : "glass hover:bg-white/[0.05] text-foreground"
+                    : "bg-white border border-gray-200 hover:-translate-y-0.5 shadow-sm text-[#0a0a0a]"
                 }`}
               >
                 Get started

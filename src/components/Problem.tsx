@@ -12,8 +12,8 @@ export function Problem() {
   ];
 
   return (
-    <section id="problem" className="py-24 bg-panel border-y border-white/5 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/cubes.png')] opacity-[0.02]" />
+    <section id="problem" className="py-24 bg-[#f4f4f5] relative overflow-hidden">
+      <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/cubes.png')] opacity-[0.03]" />
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -21,9 +21,9 @@ export function Problem() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold mb-6 tracking-tight"
+            className="text-4xl md:text-6xl font-bold mb-6 tracking-tighter"
           >
-            Siloed Systems = <span className="text-red-400">Blind Spots</span>
+            Siloed Systems = <span className="text-red-500">Blind Spots</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -44,10 +44,10 @@ export function Problem() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: p.delay, duration: 0.5 }}
-              className="flex flex-col items-center justify-center p-8 glass rounded-3xl w-44 hover:bg-white/[0.05] transition-colors"
+              className="flex flex-col items-center justify-center p-8 glass rounded-3xl w-44 hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
             >
-              <p.icon className="w-10 h-10 text-foreground/80 mb-5" />
-              <span className="text-sm font-semibold text-foreground/90">{p.name}</span>
+              <p.icon className="w-10 h-10 text-[#0a0a0a]/80 mb-5" />
+              <span className="text-sm font-semibold text-[#0a0a0a]/90">{p.name}</span>
             </motion.div>
           ))}
         </div>

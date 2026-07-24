@@ -23,7 +23,7 @@ export function Features() {
   ];
 
   return (
-    <section id="features" className="py-24 bg-panel border-y border-white/5 relative">
+    <section id="features" className="py-24 bg-[#f4f4f5] relative">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-8">
           {features.map((feat, i) => (
@@ -33,11 +33,11 @@ export function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="p-8 rounded-2xl glass hover:bg-white/10 transition-colors group"
+              className="p-8 rounded-3xl glass hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group"
             >
-              <feat.icon className="w-8 h-8 text-neon-blue mb-6 group-hover:scale-110 transition-transform" />
-              <h3 className="text-xl font-bold mb-3">{feat.title}</h3>
-              <p className="text-foreground/70 leading-relaxed">
+              <feat.icon className="w-8 h-8 text-[#0a0a0a] mb-6 group-hover:scale-110 transition-transform" />
+              <h3 className="text-xl font-bold mb-3 text-[#0a0a0a]">{feat.title}</h3>
+              <p className="text-[#0a0a0a]/70 leading-relaxed">
                 {feat.description}
               </p>
             </motion.div>
