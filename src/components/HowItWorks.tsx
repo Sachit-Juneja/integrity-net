@@ -22,12 +22,11 @@ export function HowItWorks() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="glass rounded-3xl p-8 flex flex-col md:col-span-1 relative overflow-hidden group"
+            className="bg-neon-blue text-[#121212] rounded-3xl p-8 flex flex-col md:col-span-1 relative overflow-hidden group shadow-sm"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-neon-blue/10 rounded-full blur-3xl -z-10 group-hover:bg-neon-blue/20 transition-all duration-500" />
-            <Activity className="w-8 h-8 text-neon-blue mb-6" />
+            <Activity className="w-8 h-8 mb-6 text-[#121212]/80" />
             <h3 className="text-2xl font-bold mb-3">1. Evaluate</h3>
-            <p className="text-foreground/70 leading-relaxed">
+            <p className="text-[#121212]/80 font-medium leading-relaxed">
               Intercept every agent action via our ultra-low-latency API.
             </p>
           </motion.div>

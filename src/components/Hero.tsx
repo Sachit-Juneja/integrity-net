@@ -25,13 +25,13 @@ export function Hero() {
             Agents are moving money across Stripe, ERPs, and trading platforms. We provide the cross-system audit trail and anomaly detection to keep them compliant.
           </p>
           <div className="flex flex-wrap gap-4">
-            <button className="bg-neon-blue hover:bg-neon-blue/90 text-background font-semibold px-6 py-3 rounded-md text-base transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] hover:shadow-[0_0_30px_rgba(0,229,255,0.5)]">
+            <a href="#how-it-works" className="bg-neon-blue hover:bg-neon-blue/90 text-[#121212] font-bold px-8 py-3.5 rounded-full text-base transition-all shadow-sm">
               Start Building
-            </button>
-            <button className="glass hover:bg-white/10 text-foreground font-semibold px-6 py-3 rounded-md text-base transition-colors flex items-center gap-2">
+            </a>
+            <a href="#docs" className="glass hover:bg-white/[0.05] text-foreground font-semibold px-8 py-3.5 rounded-full text-base transition-colors flex items-center gap-2">
               <Terminal className="w-4 h-4" />
               Read Docs
-            </button>
+            </a>
           </div>
         </motion.div>
 

@@ -36,7 +36,7 @@ export function Problem() {
           </motion.p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 md:gap-12 mt-12">
+        <div className="flex flex-wrap justify-center gap-6 md:gap-10 mt-12">
           {platforms.map((p, i) => (
             <motion.div
               key={p.name}
@@ -44,10 +44,10 @@ export function Problem() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: p.delay, duration: 0.5 }}
-              className="flex flex-col items-center justify-center p-6 glass rounded-2xl w-40 hover:bg-white/10 transition-colors"
+              className="flex flex-col items-center justify-center p-8 glass rounded-3xl w-44 hover:bg-white/[0.05] transition-colors"
             >
-              <p.icon className="w-10 h-10 text-foreground/80 mb-4" />
-              <span className="text-sm font-medium text-foreground/70">{p.name}</span>
+              <p.icon className="w-10 h-10 text-foreground/80 mb-5" />
+              <span className="text-sm font-semibold text-foreground/90">{p.name}</span>
             </motion.div>
           ))}
         </div>
