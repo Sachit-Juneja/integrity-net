@@ -48,12 +48,12 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="text-center md:flex md:justify-between items-center text-xs font-semibold text-[#0a0a0a]/40 border-t border-black/5 pt-8">
+        <div className="text-center md:flex md:justify-between items-center text-xs font-semibold text-[#0a0a0a]/50 border-t border-black/5 pt-8">
           <div>&copy; 2026 IntegrityNet Security Inc. All rights reserved.</div>
-          <div className="mt-4 md:mt-0 flex items-center justify-center gap-6">
-            <span className="cursor-pointer hover:text-[#0a0a0a]/70 transition-colors">SOC2 Compliance Report</span>
-            <span className="cursor-pointer hover:text-[#0a0a0a]/70 transition-colors">Privacy Policy</span>
-            <span className="cursor-pointer hover:text-[#0a0a0a]/70 transition-colors">Terms of Service</span>
+          <div className="mt-4 md:mt-0 flex flex-wrap items-center justify-center gap-6 font-bold">
+            <Link href="/compliance" className="hover:text-[#0a0a0a] transition-colors underline decoration-black/20 underline-offset-4">SOC2 Compliance Report</Link>
+            <Link href="/privacy" className="hover:text-[#0a0a0a] transition-colors underline decoration-black/20 underline-offset-4">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#0a0a0a] transition-colors underline decoration-black/20 underline-offset-4">Terms of Service</Link>
           </div>
         </div>
       </div>

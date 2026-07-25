@@ -25,9 +25,8 @@ export async function POST(req: Request) {
     };
 
     // 1. Send via zero-config AJAX email relay (FormSubmit.co) to sachit.college@gmail.com
-    // Note: On the very first submission, FormSubmit will send a verification email to sachit.college@gmail.com to activate the endpoint.
     try {
-      await fetch("https://formsubmit.co/ajax/sachit.college@gmail.com", {
+      const relayResponse = await fetch("https://formsubmit.co/ajax/sachit.college@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -35,29 +34,37 @@ export async function POST(req: Request) {
         },
         body: JSON.stringify(payload),
       });
+      if (!relayResponse.ok) {
+        console.warn("FormSubmit relay returned non-OK status:", relayResponse.statusText);
+      }
     } catch (relayError) {
       console.error("External relay notice:", relayError);
-      // We continue even if network relay fails to ensure local storage succeeds
     }
 
-    // 2. Persist locally to inquiries.json for reliable backup & audit trail
-    const filePath = path.join(process.cwd(), "inquiries.json");
-    let inquiries = [];
+    // 2. Persist locally to inquiries.json safely inside an independent try/catch block
     try {
-      const existingData = await fs.readFile(filePath, "utf-8");
-      inquiries = JSON.parse(existingData);
-    } catch (err) {
-      // File might not exist yet, start fresh
-    }
+      const filePath = path.join(process.cwd(), "inquiries.json");
+      let inquiries = [];
+      try {
+        const existingData = await fs.readFile(filePath, "utf-8");
+        inquiries = JSON.parse(existingData);
+      } catch (err) {
+        // File might not exist or be invalid, initialize fresh array
+      }
 
-    inquiries.push(payload);
-    await fs.writeFile(filePath, JSON.stringify(inquiries, null, 2), "utf-8");
+      inquiries.push(payload);
+      await fs.writeFile(filePath, JSON.stringify(inquiries, null, 2), "utf-8");
+      console.log("Inquiry logged successfully to inquiries.json");
+    } catch (fsError) {
+      console.error("Non-fatal disk writing warning:", fsError);
+      // We do not fail the API response if disk persistence encounters filesystem permission issues
+    }
 
     return NextResponse.json({ success: true, message: "Inquiry transmitted successfully." });
-  } catch (error) {
-    console.error("Contact API Error:", error);
+  } catch (error: any) {
+    console.error("Contact API Error Details:", error);
     return NextResponse.json(
-      { error: "Internal server error while processing contact inquiry." },
+      { error: `Processing error: ${error.message || "Invalid payload format."}` },
       { status: 500 }
     );
   }
