@@ -5,39 +5,39 @@ import { CreditCard, Wallet, Building2, Server, ArrowUpRight, ShieldAlert } from
 
 export function Problem() {
   const platforms = [
-    { icon: CreditCard, name: "Visa / Mastercard", protocol: "ISO 8583 Gateway", status: "Isolated", delay: 0 },
-    { icon: Wallet, name: "On-Chain Wallets", protocol: "EVM & SVM RPCs", status: "Blind Spot", delay: 0.1 },
-    { icon: Building2, name: "Workday ERP", protocol: "SOAP & REST API", status: "Siloed", delay: 0.2 },
-    { icon: Server, name: "Stripe Connect", protocol: "Webhooks v2", status: "Uncoordinated", delay: 0.3 }
+    { icon: CreditCard, name: "Visa / Mastercard", protocol: "ISO_8583_GATEWAY", status: "ISOLATED_NODE", delay: 0 },
+    { icon: Wallet, name: "On-Chain Wallets", protocol: "EVM_SVM_RPCS", status: "BLIND_SPOT", delay: 0.1 },
+    { icon: Building2, name: "Workday ERP", protocol: "SOAP_REST_API", status: "SILOED_RAILS", delay: 0.2 },
+    { icon: Server, name: "Stripe Connect", protocol: "WEBHOOKS_V2", status: "UNCOORDINATED", delay: 0.3 }
   ];
 
   return (
-    <section id="problem" className="py-32 bg-[#f4f4f5] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <section id="problem" className="py-28 bg-canvas border-b border-line relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
         
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-[#0a0a0a]/10 pb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8 border-b border-line pb-12">
           <div className="max-w-2xl">
-            <div className="text-xs font-mono uppercase text-[#0a0a0a]/50 tracking-widest mb-4 font-semibold">
-              // The Infrastructure Blind Spot
+            <div className="text-xs font-mono uppercase text-muted tracking-widest mb-3 font-bold">
+              // 01_INFRASTRUCTURE_BLIND_SPOT
             </div>
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-[1.05] text-[#0a0a0a]"
+              className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-ink"
             >
-              Siloed payment rails mean <span className="text-rose-600 underline decoration-rose-500/30 underline-offset-8">infinite attack vectors.</span>
+              Siloed payment rails mean <span className="text-[#ff4d4f]">infinite attack vectors.</span>
             </motion.h2>
           </div>
           
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-lg text-[#0a0a0a]/70 leading-relaxed max-w-md font-medium"
+            className="text-base text-ink-2 leading-relaxed max-w-md font-normal"
           >
-            Stripe only sees Stripe. On-chain bridges only see gas. Autonomous agent workloads move across all of them simultaneously—bypassing single-platform rate limits with zero friction.
+            Stripe only sees Stripe. On-chain bridges only see gas. Autonomous agent workloads execute across multiple clearing layers simultaneously—bypassing single-platform rate limits with zero friction.
           </motion.p>
         </div>
 
@@ -45,29 +45,29 @@ export function Problem() {
           {platforms.map((p) => (
             <motion.div
               key={p.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: p.delay, duration: 0.5 }}
-              className="group flex flex-col justify-between p-7 bg-white/90 backdrop-blur-md rounded-[2rem] border border-black/[0.06] shadow-[0_10px_35px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300"
+              transition={{ delay: p.delay, duration: 0.4 }}
+              className="group flex flex-col justify-between p-6 bg-surface hover:bg-surface-2 rounded-[6px] border border-line transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between mb-8">
-                  <div className="w-12 h-12 rounded-2xl bg-[#f4f4f5] border border-black/5 flex items-center justify-center text-[#0a0a0a] group-hover:bg-[#0a0a0a] group-hover:text-neon-blue transition-colors duration-300">
-                    <p.icon className="w-6 h-6" />
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-10 h-10 rounded-[4px] bg-surface-2 border border-line flex items-center justify-center text-[#5a7cff] group-hover:border-[#5a7cff]/50 transition-colors">
+                    <p.icon className="w-5 h-5" />
                   </div>
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-700 font-mono text-[11px] font-semibold">
-                    <ShieldAlert className="w-3 h-3 text-rose-600" />
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] bg-[#ff4d4f]/15 text-[#ff4d4f] border border-[#ff4d4f]/30 font-mono text-[10px] font-bold tracking-wider">
+                    <ShieldAlert className="w-3 h-3 text-[#ff4d4f]" />
                     {p.status}
                   </div>
                 </div>
-                <h3 className="text-lg font-bold tracking-tight text-[#0a0a0a] mb-1">{p.name}</h3>
-                <p className="text-xs font-mono text-[#0a0a0a]/50">{p.protocol}</p>
+                <h3 className="text-base font-bold tracking-tight text-ink mb-1 font-mono">{p.name}</h3>
+                <p className="text-xs font-mono text-muted">{p.protocol}</p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-black/5 flex items-center justify-between text-xs text-[#0a0a0a]/40 font-semibold group-hover:text-[#0a0a0a]/80 transition-colors">
-                <span>Requires Unified Eye</span>
-                <ArrowUpRight className="w-4 h-4" />
+              <div className="mt-8 pt-4 border-t border-line flex items-center justify-between text-xs font-mono text-muted group-hover:text-ink transition-colors">
+                <span>[UNIFIED_EYE_REQUIRED]</span>
+                <ArrowUpRight className="w-4 h-4 text-[#5a7cff]" />
               </div>
             </motion.div>
           ))}

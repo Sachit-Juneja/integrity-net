@@ -1,30 +1,94 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Agent Integrity Network — Console Design System (Zayn Architecture Sync)
+
+   Graphite surfaces, hairline rules, solid status colour, monospace identifiers,
+   and zero decorative soft gradients or pastel chrome. Engineered for operators.
+--------------------------------------------------------------------------- */
+
 @theme {
-  --color-background: #f4f4f5;
-  --color-foreground: #0a0a0a;
-  --color-neon-blue: #d4ff32; /* Vibrant Lime Green */
-  --color-neon-green: #e6ff7a; /* Lighter lime */
-  --color-panel: #ffffff;
+  /* Surfaces */
+  --color-canvas: #08090a;
+  --color-surface: #0e0f11;
+  --color-surface-2: #141618;
+  --color-surface-3: #1b1e21;
+  --color-panel: #0e0f11;
+  --color-background: #08090a;
+  --color-foreground: #f2f3f5;
+
+  /* Text */
+  --color-ink: #f2f3f5;
+  --color-ink-2: #b3b8c0;
+  --color-muted: #767c86;
+
+  /* Rules & Hairline Borders */
+  --color-line: #212427;
+  --color-line-2: #191b1e;
+
+  /* Signal colour — solid console accents */
+  --color-brand: #5a7cff;
+  --color-brand-strong: #3f63f5;
+  --color-violet: #a37bff;
+  --color-allow: #2fcf7f;
+  --color-review: #f5a524;
+  --color-block: #ff4d4f;
   
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Legacy alias override to immediately align all components to Zayn's theme */
+  --color-neon-blue: #5a7cff;
+  --color-neon-green: #2fcf7f;
+
+  /* Graph entity ramp */
+  --color-g-platform: #e5e7eb;
+  --color-g-principal: #38bdf8;
+  --color-g-agent: #5a7cff;
+  --color-g-version: #a37bff;
+  --color-g-key: #f472b6;
+  --color-g-wallet: #f5a524;
+  --color-g-credential: #fb7185;
+  --color-g-counterparty: #2fcf7f;
+  --color-g-action: #8a929e;
+  --color-g-outcome: #ff4d4f;
+  --color-g-revision: #d97706;
+
+  /* Sharp console geometry */
+  --radius-card: 6px;
+  --radius-lg: 6px;
+  --radius-md: 4px;
+  --radius-sm: 3px;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
+* {
+  border-color: var(--color-line);
+}
+
+html,
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 35%, transparent);
+  color: var(--color-ink);
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
   }
 }
-

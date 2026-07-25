@@ -5,98 +5,127 @@ import { Activity, Network, CheckCircle2, XCircle, AlertTriangle, Cpu, ArrowRigh
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-24 relative bg-[#f4f4f5]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="mb-20 text-center max-w-3xl mx-auto">
-          <div className="text-xs font-mono uppercase text-[#0a0a0a]/50 tracking-widest mb-4 font-semibold">
-            // Core Architecture
+    <section id="how-it-works" className="py-28 relative bg-canvas border-b border-line">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <div className="mb-16 text-center max-w-3xl mx-auto">
+          <div className="text-xs font-mono uppercase text-muted tracking-widest mb-3 font-bold">
+            // 02_CORE_INTERCEPTION_ARCHITECTURE
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-[#0a0a0a] mb-6 leading-tight">
-            How IntegrityNet protects your money in real time.
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink mb-5 leading-tight">
+            How IntegrityNet controls capital in real time.
           </h2>
-          <p className="text-[#0a0a0a]/70 text-lg sm:text-xl font-medium leading-relaxed">
-            A zero-latency consensus layer that inspects, cryptographically certifies, or terminates autonomous transaction intents before broadcast.
+          <p className="text-ink-2 text-base sm:text-lg font-normal leading-relaxed">
+            A deterministic verification gateway that evaluates, cryptographically attests, or blocks autonomous AI transaction intents before wire broadcast.
           </p>
         </div>
 
-        {/* Bento Box Grid */}
-        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {/* Console Architecture Panels Grid */}
+        <div className="grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           
           {/* Box 1: Evaluate */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-neon-blue text-[#0a0a0a] rounded-[2.5rem] p-10 flex flex-col justify-between relative overflow-hidden group shadow-[0_15px_40px_rgba(212,255,50,0.25)] hover:shadow-[0_20px_50px_rgba(212,255,50,0.35)] transition-all duration-300 hover:-translate-y-1"
+            className="bg-surface rounded-[6px] p-8 flex flex-col justify-between border border-line shadow-sm hover:bg-surface-2 transition-colors duration-200"
           >
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-[#0a0a0a] text-neon-blue flex items-center justify-center mb-8 shadow-md">
-                <Activity className="w-7 h-7" />
+              <div className="flex items-center justify-between mb-8">
+                <div className="w-10 h-10 rounded-[4px] bg-surface-2 border border-line flex items-center justify-center text-[#5a7cff]">
+                  <Activity className="w-5 h-5" />
+                </div>
+                <span className="px-2.5 py-1 rounded-[3px] bg-[#5a7cff]/15 text-[#5a7cff] border border-[#5a7cff]/30 font-mono text-[10px] font-bold uppercase tracking-wider">
+                  PHASE_01 // INTERCEPT
+                </span>
               </div>
-              <div className="text-xs font-mono uppercase tracking-wider text-[#0a0a0a]/60 font-bold mb-2">Phase 01 // Interception</div>
-              <h3 className="text-3xl font-extrabold mb-4 tracking-tight">Evaluate</h3>
-              <p className="text-[#0a0a0a]/80 text-base font-medium leading-relaxed">
-                Intercept every LLM agent action via our 1.2ms ultra-low-latency gRPC evaluation proxy before hitting Stripe or blockchain mempools.
+              
+              <h3 className="text-2xl font-bold mb-3 tracking-tight text-ink font-mono">01 / Evaluate</h3>
+              <p className="text-ink-2 text-sm sm:text-base font-normal leading-relaxed">
+                Intercept every autonomous LLM agent call via our sub-1.2ms high-throughput gRPC proxy before reaching bank rails or mempools.
               </p>
             </div>
-            <div className="mt-12 pt-6 border-t border-black/10 flex items-center justify-between font-mono text-xs font-bold uppercase text-[#0a0a0a]">
-              <span>Latency: &lt;1.2ms</span>
-              <ArrowRight className="w-4 h-4" />
+
+            <div className="mt-12 pt-4 border-t border-line flex items-center justify-between font-mono text-xs font-semibold text-muted">
+              <span>[EVAL_WINDOW: &lt;1.2ms]</span>
+              <ArrowRight className="w-4 h-4 text-[#5a7cff]" />
             </div>
           </motion.div>
 
           {/* Box 2: Graph */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="bg-white rounded-[2.5rem] p-10 flex flex-col justify-between relative overflow-hidden group border border-black/[0.06] shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1"
+            className="bg-surface rounded-[6px] p-8 flex flex-col justify-between border border-line shadow-sm hover:bg-surface-2 transition-colors duration-200"
           >
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-[#f4f4f5] border border-black/5 flex items-center justify-center mb-8 text-[#0a0a0a] group-hover:bg-[#0a0a0a] group-hover:text-white transition-colors duration-300">
-                <Network className="w-7 h-7" />
+              <div className="flex items-center justify-between mb-8">
+                <div className="w-10 h-10 rounded-[4px] bg-surface-2 border border-line flex items-center justify-center text-[#a37bff]">
+                  <Network className="w-5 h-5" />
+                </div>
+                <span className="px-2.5 py-1 rounded-[3px] bg-[#a37bff]/15 text-[#a37bff] border border-[#a37bff]/30 font-mono text-[10px] font-bold uppercase tracking-wider">
+                  PHASE_02 // SYNTHESIS
+                </span>
               </div>
-              <div className="text-xs font-mono uppercase tracking-wider text-[#0a0a0a]/50 font-semibold mb-2">Phase 02 // Synthesis</div>
-              <h3 className="text-3xl font-extrabold mb-4 tracking-tight text-[#0a0a0a]">Graph</h3>
-              <p className="text-[#0a0a0a]/70 text-base font-normal leading-relaxed">
-                Cross-reference the intent against historical identity graphs, cross-platform spend bounds, and organization policy engines.
+              
+              <h3 className="text-2xl font-bold mb-3 tracking-tight text-ink font-mono">02 / Graph</h3>
+              <p className="text-ink-2 text-sm sm:text-base font-normal leading-relaxed">
+                Cross-reference agent intent against real-time entity graphs, multi-tenant spending bounds, and cryptographic organization policy engines.
               </p>
             </div>
-            <div className="mt-12 pt-6 border-t border-black/5 flex items-center justify-between font-mono text-xs font-semibold text-[#0a0a0a]/50">
-              <span>Zero-Knowledge Proof</span>
-              <Cpu className="w-4 h-4" />
+
+            <div className="mt-12 pt-4 border-t border-line flex items-center justify-between font-mono text-xs font-semibold text-muted">
+              <span>[ZK_VERIFICATION_ENABLED]</span>
+              <Cpu className="w-4 h-4 text-[#a37bff]" />
             </div>
           </motion.div>
 
           {/* Box 3: Decide */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="bg-[#0a0a0a] text-white rounded-[2.5rem] p-10 flex flex-col justify-between relative overflow-hidden group border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-1"
+            className="bg-surface rounded-[6px] p-8 flex flex-col justify-between border border-line shadow-sm hover:bg-surface-2 transition-colors duration-200"
           >
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-white/50 font-semibold mb-2">Phase 03 // Enforcement</div>
-              <h3 className="text-3xl font-extrabold mb-6 tracking-tight text-white">Decide & Enforce</h3>
-              <p className="text-white/60 text-sm font-normal mb-8 leading-relaxed">
-                Instantly resolve transaction attempts with immutable verification logs.
+              <div className="flex items-center justify-between mb-6">
+                <div className="text-xs font-mono uppercase tracking-wider text-muted font-bold">
+                  PHASE_03 // RESOLUTION
+                </div>
+                <span className="w-2 h-2 rounded-full bg-[#2fcf7f]" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 tracking-tight text-ink font-mono">03 / Decide & Enforce</h3>
+              <p className="text-ink-2 text-sm font-normal mb-8 leading-relaxed">
+                Instantly enforce deterministic outcomes logged to immutable ledgers.
               </p>
             </div>
             
-            <div className="flex flex-col gap-3.5">
-              <div className="flex items-center gap-3 bg-white/[0.04] border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-                <CheckCircle2 className="w-5 h-5 text-neon-blue shrink-0" />
-                <span className="text-xs font-mono font-bold text-white tracking-widest uppercase">ALLOW_EXECUTION</span>
+            {/* Zayn's Solid Status Signal Chips */}
+            <div className="space-y-3 font-mono text-xs font-semibold">
+              <div className="flex items-center justify-between bg-surface-2 border border-line rounded-[4px] p-3">
+                <div className="flex items-center gap-2 text-[#2fcf7f]">
+                  <CheckCircle2 className="w-4 h-4 text-[#2fcf7f] shrink-0" />
+                  <span>ALLOW</span>
+                </div>
+                <span className="text-[11px] text-muted">&gt; EXECUTE_WIRE</span>
               </div>
-              <div className="flex items-center gap-3 bg-rose-500/10 border border-rose-500/20 rounded-2xl p-3.5 backdrop-blur-sm">
-                <XCircle className="w-5 h-5 text-rose-400 shrink-0" />
-                <span className="text-xs font-mono font-bold text-rose-300 tracking-widest uppercase">TERMINATE_ROGUE</span>
+              
+              <div className="flex items-center justify-between bg-surface-2 border border-line rounded-[4px] p-3">
+                <div className="flex items-center gap-2 text-[#f5a524]">
+                  <AlertTriangle className="w-4 h-4 text-[#f5a524] shrink-0" />
+                  <span>REVIEW</span>
+                </div>
+                <span className="text-[11px] text-muted">&gt; QUORUM_REQ</span>
               </div>
-              <div className="flex items-center gap-3 bg-amber-500/10 border border-amber-500/20 rounded-2xl p-3.5 backdrop-blur-sm">
-                <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 animate-pulse" />
-                <span className="text-[11px] font-mono font-bold text-amber-300 tracking-widest uppercase break-all">REQUIRE_HUMAN_QUORUM</span>
+              
+              <div className="flex items-center justify-between bg-surface-2 border border-line rounded-[4px] p-3">
+                <div className="flex items-center gap-2 text-[#ff4d4f]">
+                  <XCircle className="w-4 h-4 text-[#ff4d4f] shrink-0" />
+                  <span>BLOCK</span>
+                </div>
+                <span className="text-[11px] text-muted">&gt; KILL_SESSION</span>
               </div>
             </div>
           </motion.div>

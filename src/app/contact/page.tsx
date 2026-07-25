@@ -47,25 +47,27 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f4f4f5] text-[#0a0a0a] selection:bg-neon-blue/30 selection:text-[#121212] flex flex-col justify-between p-3 sm:p-6">
+    <main className="min-h-screen bg-canvas text-ink selection:bg-[#5a7cff]/30 selection:text-white flex flex-col justify-between p-4 sm:p-8">
       
-      {/* Top Navbar Bar inside floating dark island */}
+      {/* Top Navbar inside console panel */}
       <motion.div 
-        initial={{ y: -20, opacity: 0 }}
+        initial={{ y: -15, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="max-w-7xl mx-auto w-full bg-[#0a0a0a] border border-white/10 rounded-[2rem] py-5 px-8 flex items-center justify-between text-white shadow-xl"
+        className="max-w-7xl mx-auto w-full bg-surface border border-line rounded-[6px] py-4 px-6 flex items-center justify-between shadow-sm"
       >
-        <Link href="/" className="flex items-center gap-2">
-          <Shield className="w-6 h-6 text-neon-blue" />
-          <span className="font-extrabold text-xl tracking-tight text-white">IntegrityNet</span>
+        <Link href="/" className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-[4px] bg-surface-2 border border-line flex items-center justify-center text-[#5a7cff]">
+            <Shield className="w-4 h-4" />
+          </div>
+          <span className="font-bold text-base tracking-tight text-ink font-mono">IntegrityNet_Console</span>
         </Link>
         
         <Link 
           href="/" 
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white/80 hover:text-neon-blue transition-colors px-4 py-2 rounded-full bg-white/5 border border-white/10"
+          className="inline-flex items-center gap-2 text-xs font-mono font-bold text-ink-2 hover:text-ink transition-colors px-4 py-2 rounded-[4px] bg-surface-2 border border-line"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Architecture
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>[RETURN_TO_ARCHITECTURE]</span>
         </Link>
       </motion.div>
 
@@ -75,72 +77,72 @@ export default function ContactPage() {
           
           {/* Left Column: Context & Direct Contact Details */}
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -15 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 lg:sticky lg:top-12"
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 lg:sticky lg:top-12 space-y-6"
           >
-            <div className="text-xs font-mono uppercase text-[#0a0a0a]/50 tracking-widest mb-4 font-bold">
-              // Direct Inquiry Pipeline
+            <div className="text-xs font-mono uppercase text-muted tracking-widest font-bold">
+              // DIRECT_INQUIRY_PIPELINE
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.05] text-[#0a0a0a] mb-6">
-              Let&apos;s build <span className="text-rose-600">deterministic</span> security together.
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-ink font-sans">
+              Let&apos;s build <span className="text-[#5a7cff]">deterministic</span> security together.
             </h1>
-            <p className="text-[#0a0a0a]/70 text-base leading-relaxed mb-8 font-medium">
-              Whether you need live interactive demos, tailored enterprise pricing, or a technical dive into our gRPC interception layer—reach out directly.
+            <p className="text-ink-2 text-base leading-relaxed font-normal font-sans">
+              Whether you need live interactive console demos, enterprise SLA pricing, or a technical dive into our gRPC interception layer—reach out directly to engineering leads.
             </p>
             
-            <div className="space-y-4 pt-6 border-t border-black/10 text-sm font-semibold">
-              <div className="flex items-center gap-3 text-[#0a0a0a]/80">
-                <Terminal className="w-5 h-5 text-neon-blue bg-[#0a0a0a] rounded p-1 shrink-0" />
-                <span>Direct Mailbox: <strong className="text-[#0a0a0a] underline">sachit.college@gmail.com</strong></span>
+            <div className="space-y-4 pt-6 border-t border-line text-xs font-mono">
+              <div className="flex items-center gap-3 text-ink-2">
+                <Terminal className="w-4 h-4 text-[#5a7cff] shrink-0" />
+                <span>MAILBOX: <strong className="text-ink">sachit.college@gmail.com</strong></span>
               </div>
-              <div className="flex items-center gap-3 text-[#0a0a0a]/80">
-                <MessageSquare className="w-5 h-5 text-neon-blue bg-[#0a0a0a] rounded p-1 shrink-0" />
-                <span>Average engineer response window: &lt; 2 hours</span>
+              <div className="flex items-center gap-3 text-ink-2">
+                <MessageSquare className="w-4 h-4 text-[#2fcf7f] shrink-0" />
+                <span>AVG_RESPONSE_WINDOW: &lt; 2 hours</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Interactive Form Card */}
+          {/* Right Column: Console Form Card */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-7 bg-white p-8 sm:p-12 rounded-[2.5rem] border border-black/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.06)] relative overflow-hidden"
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7 bg-surface p-8 sm:p-10 rounded-[6px] border border-line shadow-sm relative overflow-hidden"
           >
             {submitted ? (
-              <div className="py-12 text-center flex flex-col items-center justify-center">
-                <div className="w-20 h-20 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-6 shadow-sm border border-emerald-500/20">
-                  <CheckCircle2 className="w-10 h-10 animate-bounce" />
+              <div className="py-12 text-center flex flex-col items-center justify-center font-mono">
+                <div className="w-16 h-16 rounded-[6px] bg-[#2fcf7f]/15 text-[#2fcf7f] border border-[#2fcf7f]/30 flex items-center justify-center mb-6">
+                  <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-3xl font-bold tracking-tight text-[#0a0a0a] mb-3">
-                  Inquiry Transmitted!
+                <h3 className="text-2xl font-bold tracking-tight text-ink mb-2">
+                  [INQUIRY_TRANSMITTED_SUCCESSFULLY]
                 </h3>
-                <p className="text-[#0a0a0a]/70 text-base max-w-md mx-auto mb-8 leading-relaxed font-medium">
-                  We have logged your message into our secure system and routed an email alert directly to <strong className="text-[#0a0a0a]">sachit.college@gmail.com</strong>.
+                <p className="text-ink-2 text-sm max-w-md mx-auto mb-8 leading-relaxed font-sans">
+                  We have logged your message into our secure system and routed an email alert directly to <strong className="text-ink">sachit.college@gmail.com</strong>.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="px-8 py-3.5 rounded-full bg-[#0a0a0a] hover:bg-black text-white font-bold text-sm transition-all shadow-md"
+                  className="px-8 py-3.5 rounded-[4px] bg-[#5a7cff] hover:bg-[#3f63f5] text-white font-mono font-semibold text-xs uppercase tracking-widest transition-colors border border-[#5a7cff]/40"
                 >
-                  Send Another Message
+                  SEND_NEW_MESSAGE
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5 font-mono text-xs">
                 
                 {error && (
-                  <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-700 text-sm font-semibold flex items-center gap-3">
-                    <AlertCircle className="w-5 h-5 shrink-0" />
+                  <div className="p-4 rounded-[4px] bg-[#ff4d4f]/15 border border-[#ff4d4f]/30 text-[#ff4d4f] font-semibold flex items-center gap-3">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
 
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-[#0a0a0a]/70 block">
-                      Your Name <span className="text-rose-500">*</span>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted block">
+                      YOUR_NAME <span className="text-[#ff4d4f]">*</span>
                     </label>
                     <input
                       type="text"
@@ -149,13 +151,13 @@ export default function ContactPage() {
                       placeholder="Alan Turing"
                       value={form.name}
                       onChange={handleChange}
-                      className="w-full bg-[#f4f4f5] border border-black/10 rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#0a0a0a] placeholder:text-[#0a0a0a]/30 focus:outline-none focus:ring-2 focus:ring-[#0a0a0a] transition-all"
+                      className="w-full bg-surface-2 border border-line rounded-[4px] px-3.5 py-3 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-[#5a7cff] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-[#0a0a0a]/70 block">
-                      Work Email <span className="text-rose-500">*</span>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted block">
+                      WORK_EMAIL <span className="text-[#ff4d4f]">*</span>
                     </label>
                     <input
                       type="email"
@@ -164,15 +166,15 @@ export default function ContactPage() {
                       placeholder="alan@bletchley.ai"
                       value={form.email}
                       onChange={handleChange}
-                      className="w-full bg-[#f4f4f5] border border-black/10 rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#0a0a0a] placeholder:text-[#0a0a0a]/30 focus:outline-none focus:ring-2 focus:ring-[#0a0a0a] transition-all"
+                      className="w-full bg-surface-2 border border-line rounded-[4px] px-3.5 py-3 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-[#5a7cff] transition-colors"
                     />
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-[#0a0a0a]/70 block">
-                      Organization / Team
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted block">
+                      ORGANIZATION / TEAM
                     </label>
                     <input
                       type="text"
@@ -180,19 +182,19 @@ export default function ContactPage() {
                       placeholder="Bletchley Park Corp"
                       value={form.company}
                       onChange={handleChange}
-                      className="w-full bg-[#f4f4f5] border border-black/10 rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#0a0a0a] placeholder:text-[#0a0a0a]/30 focus:outline-none focus:ring-2 focus:ring-[#0a0a0a] transition-all"
+                      className="w-full bg-surface-2 border border-line rounded-[4px] px-3.5 py-3 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-[#5a7cff] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-[#0a0a0a]/70 block">
-                      Inquiry Type
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted block">
+                      INQUIRY_TYPE
                     </label>
                     <select
                       name="inquiryType"
                       value={form.inquiryType}
                       onChange={handleChange}
-                      className="w-full bg-[#f4f4f5] border border-black/10 rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#0a0a0a] focus:outline-none focus:ring-2 focus:ring-[#0a0a0a] transition-all cursor-pointer"
+                      className="w-full bg-surface-2 border border-line rounded-[4px] px-3.5 py-3 text-xs text-ink focus:outline-none focus:border-[#5a7cff] transition-colors cursor-pointer"
                     >
                       <option value="Demo & Enterprise Pricing">Demo & Enterprise Pricing</option>
                       <option value="SDK & Technical Deep Dive">SDK & Technical Deep Dive</option>
@@ -203,35 +205,35 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#0a0a0a]/70 block">
-                    How can we help? <span className="text-rose-500">*</span>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-muted block">
+                    REQUIREMENTS_OVERVIEW <span className="text-[#ff4d4f]">*</span>
                   </label>
                   <textarea
                     name="message"
                     required
                     rows={5}
-                    placeholder="Tell us about your AI agent workflow, target volume, or demo requirements..."
+                    placeholder="Describe target agent workflow, estimated monthly volume, or live demo preferences..."
                     value={form.message}
                     onChange={handleChange}
-                    className="w-full bg-[#f4f4f5] border border-black/10 rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#0a0a0a] placeholder:text-[#0a0a0a]/30 focus:outline-none focus:ring-2 focus:ring-[#0a0a0a] transition-all resize-none leading-relaxed"
+                    className="w-full bg-surface-2 border border-line rounded-[4px] px-3.5 py-3 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-[#5a7cff] transition-colors resize-none leading-relaxed font-sans"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#0a0a0a] hover:bg-neon-blue hover:text-[#0a0a0a] text-white font-extrabold py-4 rounded-full text-base transition-all duration-300 shadow-[0_10px_25px_rgba(0,0,0,0.3)] flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50 disabled:pointer-events-none group"
+                  className="w-full bg-[#5a7cff] hover:bg-[#3f63f5] text-white font-mono font-semibold py-3.5 rounded-[4px] text-xs uppercase tracking-widest transition-colors border border-[#5a7cff]/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:pointer-events-none mt-4 shadow-sm"
                 >
                   {loading ? (
-                    <span>Transmitting payload...</span>
+                    <span>[TRANSMITTING_PAYLOAD...]</span>
                   ) : (
                     <>
-                      <span>Submit Inquiry</span>
-                      <Send className="w-4 h-4 text-neon-blue group-hover:text-[#0a0a0a] transition-colors" />
+                      <span>SUBMIT_INQUIRY</span>
+                      <Send className="w-3.5 h-3.5 text-white" />
                     </>
                   )}
                 </button>
-                <div className="text-[11px] text-center font-mono text-[#0a0a0a]/50">
+                <div className="text-[11px] text-center font-mono text-muted pt-2">
                   ⚡ End-to-end encrypted dispatch directly to developer engineering leads.
                 </div>
               </form>
@@ -241,8 +243,8 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="text-center text-xs font-semibold text-[#0a0a0a]/40 py-6">
-        &copy; 2026 IntegrityNet Security Inc. All rights reserved.
+      <div className="text-center font-mono text-xs font-medium text-muted py-6 border-t border-line">
+        &copy; 2026 IntegrityNet Security Inc. // All rights reserved.
       </div>
     </main>
   );
