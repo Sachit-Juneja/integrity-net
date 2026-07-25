@@ -1,47 +1,59 @@
 import Link from "next/link";
-import { Shield } from "lucide-react";
+import { Shield, Terminal } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="py-12 border-t border-gray-200 bg-[#f4f4f5]">
-      <div className="max-w-7xl mx-auto px-6">
+    <footer id="footer" className="py-20 border-t border-black/5 bg-[#f4f4f5]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
         
         {/* Big CTA Banner */}
-        <div className="bg-neon-blue rounded-[2.5rem] p-12 md:p-16 mb-16 flex flex-col md:flex-row items-center justify-between gap-8 text-[#121212] relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/20 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2" />
-          <div className="max-w-xl">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 leading-tight">
-              Join IntegrityNet & order your API keys in a flash
+        <div className="bg-[#0a0a0a] rounded-[2.5rem] p-12 md:p-20 mb-20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 text-white relative overflow-hidden border border-white/10 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.6)]">
+          <div className="absolute -top-48 -right-48 w-96 h-96 bg-neon-blue/10 rounded-full blur-3xl -z-10 pointer-events-none" />
+          
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-neon-blue text-xs font-semibold mb-6">
+              <span>Enterprise Sandbox Access</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] mb-6 leading-[1.02]">
+              Deploy autonomous agents with absolute financial containment.
             </h2>
-            <p className="text-[#121212]/80 text-lg font-medium">
-              Secure your agent fleets today. Build with absolute confidence.
+            <p className="text-white/60 text-lg font-normal leading-relaxed max-w-xl">
+              IntegrityNet provides deterministic guardrails for AI agents operating on live clearing houses and enterprise order books.
             </p>
           </div>
-          <a href="#pricing" className="bg-[#121212] hover:bg-black text-white font-bold px-8 py-4 rounded-full transition-all shrink-0">
-            Get Started
-          </a>
+          <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto shrink-0">
+            <a href="https://github.com/Sachit-Juneja/integrity-net" target="_blank" rel="noopener noreferrer" className="bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-9 py-4 rounded-full text-center transition-all duration-300 shadow-[0_0_25px_rgba(212,255,50,0.25)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
+              Request SDK Access
+            </a>
+          </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
-          <Link href="/" className="flex items-center gap-2">
-            <Shield className="w-6 h-6 text-[#0a0a0a]" />
-            <span className="font-bold text-xl tracking-tighter text-[#0a0a0a]">IntegrityNet</span>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-[#0a0a0a] flex items-center justify-center text-neon-blue shadow-md">
+              <Shield className="w-5 h-5" />
+            </div>
+            <span className="font-extrabold text-xl tracking-tight text-[#0a0a0a]">IntegrityNet</span>
           </Link>
 
-          <div className="flex items-center gap-6 text-sm text-[#0a0a0a]/60 font-semibold">
-            <a href="#how-it-works" className="hover:text-[#0a0a0a] transition-colors">How it works</a>
-            <a href="#problem" className="hover:text-[#0a0a0a] transition-colors">Network</a>
-            <a href="#features" className="hover:text-[#0a0a0a] transition-colors">Features</a>
-            <a href="#pricing" className="hover:text-[#0a0a0a] transition-colors">Pricing</a>
+          <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-[#0a0a0a]/60 font-bold tracking-tight">
+            <a href="#problem" className="hover:text-[#0a0a0a] transition-colors">Overview</a>
+            <a href="#how-it-works" className="hover:text-[#0a0a0a] transition-colors">Architecture</a>
+            <a href="#features" className="hover:text-[#0a0a0a] transition-colors">Capabilities</a>
+            <a href="https://github.com/Sachit-Juneja/integrity-net" target="_blank" rel="noopener noreferrer" className="hover:text-[#0a0a0a] transition-colors flex items-center gap-1.5">
+              <Terminal className="w-4 h-4" />
+              GitHub
+            </a>
           </div>
-          
-          <a href="#pricing" className="bg-neon-blue hover:bg-neon-blue/90 text-[#121212] font-bold px-6 py-2.5 rounded-full text-sm transition-all shadow-sm">
-            Start Building
-          </a>
         </div>
         
-        <div className="text-center text-sm text-[#0a0a0a]/40 border-t border-gray-200 pt-8 font-medium">
-          &copy; 2026 IntegrityNet, Inc. All rights reserved.
+        <div className="text-center md:flex md:justify-between items-center text-xs font-semibold text-[#0a0a0a]/40 border-t border-black/5 pt-8">
+          <div>&copy; 2026 IntegrityNet Security Inc. All rights reserved.</div>
+          <div className="mt-4 md:mt-0 flex items-center justify-center gap-6">
+            <span className="cursor-pointer hover:text-[#0a0a0a]/70 transition-colors">SOC2 Compliance Report</span>
+            <span className="cursor-pointer hover:text-[#0a0a0a]/70 transition-colors">Privacy Policy</span>
+            <span className="cursor-pointer hover:text-[#0a0a0a]/70 transition-colors">Terms of Service</span>
+          </div>
         </div>
       </div>
     </footer>

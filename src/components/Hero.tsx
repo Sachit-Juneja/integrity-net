@@ -5,87 +5,86 @@ import { Terminal, ShieldAlert } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative min-h-[80vh] flex items-center py-20 px-6 md:px-12">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/[0.03] via-transparent to-transparent pointer-events-none" />
+    <section className="relative min-h-[85vh] flex items-center py-24 px-6 md:px-16">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,_rgba(212,255,50,0.06)_0%,_transparent_60%)] pointer-events-none" />
       
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         
         {/* Left Copy */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
+          className="lg:col-span-7"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass bg-white/[0.05] border-white/10 text-white/80 text-sm font-semibold mb-8">
-            <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse" />
-            SOC2 Type II Compliant Infrastructure
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-white/70 text-xs font-semibold uppercase tracking-wider mb-8 shadow-inner">
+            <span className="w-2 h-2 rounded-full bg-neon-blue shadow-[0_0_8px_#d4ff32]" />
+            Zero-Trust Agent Firewall
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6 text-white">
-            The security and control layer for <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-green">AI agents.</span>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.96] mb-8 text-white">
+            The security & control layer for <span className="text-neon-blue">AI agents.</span>
           </h1>
-          <p className="text-lg md:text-xl text-white/70 mb-8 leading-relaxed max-w-xl">
-            Agents are moving money across Stripe, ERPs, and trading platforms. We provide the cross-system audit trail and anomaly detection to keep them compliant.
+          <p className="text-lg sm:text-xl text-white/60 mb-10 leading-relaxed max-w-xl font-normal">
+            Agents move capital across Stripe, ERPs, and order books. We provide deterministic boundaries, cross-system audit trails, and instant anomaly interception.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="#how-it-works" className="bg-neon-blue hover:bg-neon-blue/90 text-[#121212] font-bold px-8 py-4 rounded-full text-base transition-all shadow-sm">
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="#how-it-works" className="group bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-9 py-4 rounded-full text-base transition-all duration-300 shadow-[0_0_25px_rgba(212,255,50,0.2)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
               Start Building
             </a>
-            <a href="#docs" className="bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold px-8 py-4 rounded-full text-base transition-colors flex items-center gap-2">
-              <Terminal className="w-5 h-5" />
-              Read Docs
+            <a href="#features" className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-white/30 text-white font-semibold px-8 py-4 rounded-full text-base transition-all duration-300 flex items-center gap-2.5">
+              <Terminal className="w-4 h-4 text-neon-blue" />
+              View Architecture
             </a>
           </div>
         </motion.div>
 
         {/* Visual: Code Editor */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="relative"
+          transition={{ duration: 1, delay: 0.15 }}
+          className="relative lg:col-span-5"
         >
-          <div className="absolute inset-0 bg-neon-blue/10 blur-3xl rounded-full" />
-          <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-2xl">
+          <div className="absolute -inset-1 bg-gradient-to-b from-neon-blue/20 to-transparent blur-2xl rounded-3xl opacity-50" />
+          <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#080808] shadow-[0_30px_100px_rgba(0,0,0,0.8)] backdrop-blur-xl">
             {/* Window Header */}
-            <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
-              <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
+            <div className="flex items-center justify-between px-5 py-3.5 bg-white/[0.03] border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                </div>
+                <span className="text-[11px] text-white/50 ml-3 font-mono">middleware/intercept.ts</span>
               </div>
-              <span className="text-xs text-white/40 ml-2 font-mono">agent-eval.ts</span>
+              <span className="text-[10px] font-mono uppercase bg-neon-blue/10 text-neon-blue px-2 py-0.5 rounded border border-neon-blue/20 font-semibold">Active</span>
             </div>
             
             {/* Code Content */}
-            <div className="p-6 bg-[#0d0d0d] font-mono text-sm leading-relaxed overflow-x-auto">
+            <div className="p-6 bg-[#0c0c0c]/90 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
               <pre className="text-white/80">
                 <code className="block">
-                  <span className="text-pink-500">import</span> {"{ IntegrityClient }"} <span className="text-pink-500">from</span> <span className="text-green-400">'@integritynet/sdk'</span>;
-                  {"\n\n"}
-                  <span className="text-pink-500">const</span> client = <span className="text-pink-500">new</span> <span className="text-yellow-200">IntegrityClient</span>(process.env.API_KEY);
-                  {"\n\n"}
-                  <span className="text-white/50">// Intercept agent transaction intent</span>{"\n"}
-                  <span className="text-pink-500">const</span> evaluation = <span className="text-pink-500">await</span> client.<span className="text-blue-400">evaluateAction</span>({"{"}{"\n"}
-                  {"  "}agentId: <span className="text-green-400">'auto-trader-01'</span>,{"\n"}
-                  {"  "}platform: <span className="text-green-400">'Stripe'</span>,{"\n"}
-                  {"  "}action: <span className="text-green-400">'TRANSFER'</span>,{"\n"}
-                  {"  "}amount: <span className="text-orange-400">50000</span>,{"\n"}
-                  {"  "}currency: <span className="text-green-400">'USD'</span>{"\n"}
-                  {"}"});
-                  {"\n\n"}
-                  console.<span className="text-blue-400">log</span>(evaluation.status);
+                  <span className="text-white/40">1</span> <span className="text-pink-400">import</span> {"{ Integrity }"} <span className="text-pink-400">from</span> <span className="text-neon-blue">'@integritynet/sdk'</span>;{"\n\n"}
+                  <span className="text-white/40">2</span> <span className="text-pink-400">const</span> firewall = <span className="text-pink-400">new</span> <span className="text-amber-300">Integrity</span>(process.env.KEY);{"\n\n"}
+                  <span className="text-white/40">3</span> <span className="text-white/40">// Deterministic financial fence</span>{"\n"}
+                  <span className="text-white/40">4</span> <span className="text-pink-400">const</span> check = <span className="text-pink-400">await</span> firewall.<span className="text-cyan-400">verify</span>({"{"}{"\n"}
+                  <span className="text-white/40">5</span> {"  "}agentId: <span className="text-emerald-400">'treasury-bot-04'</span>,{"\n"}
+                  <span className="text-white/40">6</span> {"  "}protocol: <span className="text-emerald-400">'Stripe_Connect'</span>,{"\n"}
+                  <span className="text-white/40">7</span> {"  "}action: <span className="text-emerald-400">'WIRE_TRANSFER'</span>,{"\n"}
+                  <span className="text-white/40">8</span> {"  "}amount: <span className="text-amber-400">250000.00</span>{"\n"}
+                  <span className="text-white/40">9</span> {"}"});
                 </code>
               </pre>
             </div>
             
             {/* Output Panel */}
-            <div className="border-t border-white/10 bg-black/60 p-4">
-              <div className="flex items-center gap-2 text-yellow-400 font-mono text-sm">
-                <ShieldAlert className="w-4 h-4" />
-                <span>&gt; REQUIRE_HUMAN_APPROVAL</span>
+            <div className="border-t border-white/10 bg-[#050505] p-5">
+              <div className="flex items-center gap-2.5 text-amber-400 font-mono text-xs sm:text-sm font-semibold">
+                <ShieldAlert className="w-4 h-4 animate-pulse shrink-0 text-amber-400" />
+                <span className="tracking-wide">&gt; INTERCEPTED_FOR_APPROVAL</span>
               </div>
-              <div className="text-white/50 text-xs font-mono mt-1 ml-6">
-                Reason: Transfer amount exceeds 24h behavioral baseline.
+              <div className="text-white/50 text-xs font-mono mt-2 pl-6.5 leading-relaxed border-l border-white/10 ml-2 py-0.5">
+                <span className="text-white/70 font-semibold">Anomaly detected:</span> Transfer volume exceeds 30-day trailing baseline by 4.2x. Consensus required.
               </div>
             </div>
           </div>
