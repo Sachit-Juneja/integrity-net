@@ -19,12 +19,12 @@ export function Navbar() {
         <a href="#problem" className="hover:text-white transition-colors">Overview</a>
         <a href="#how-it-works" className="hover:text-white transition-colors">Architecture</a>
         <a href="#features" className="hover:text-white transition-colors">Capabilities</a>
-        <a href="#footer" className="hover:text-white transition-colors">Contact</a>
+        <Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link>
       </div>
 
-      <a href="#footer" className="bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-6 py-2.5 rounded-full text-sm transition-all duration-300 shadow-[0_0_20px_rgba(212,255,50,0.25)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
-        Request Access
-      </a>
+      <Link href="/contact" className="bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-6 py-2.5 rounded-full text-sm transition-all duration-300 shadow-[0_0_20px_rgba(212,255,50,0.25)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
+        Contact Us
+      </Link>
     </motion.nav>
   );
 }

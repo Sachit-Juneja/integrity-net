@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Terminal, ShieldAlert } from "lucide-react";
 
@@ -28,9 +29,9 @@ export function Hero() {
             Agents move capital across Stripe, ERPs, and order books. We provide deterministic boundaries, cross-system audit trails, and instant anomaly interception.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <a href="#how-it-works" className="group bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-9 py-4 rounded-full text-base transition-all duration-300 shadow-[0_0_25px_rgba(212,255,50,0.2)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
-              Start Building
-            </a>
+            <Link href="/contact" className="group bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-8 py-4 rounded-full text-base transition-all duration-300 shadow-[0_0_25px_rgba(212,255,50,0.2)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
+              Contact Us (Demo / Pricing)
+            </Link>
             <a href="#features" className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-white/30 text-white font-semibold px-8 py-4 rounded-full text-base transition-all duration-300 flex items-center gap-2.5">
               <Terminal className="w-4 h-4 text-neon-blue" />
               View Architecture

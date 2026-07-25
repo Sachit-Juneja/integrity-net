@@ -22,9 +22,9 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto shrink-0">
-            <a href="https://github.com/Sachit-Juneja/integrity-net" target="_blank" rel="noopener noreferrer" className="bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-9 py-4 rounded-full text-center transition-all duration-300 shadow-[0_0_25px_rgba(212,255,50,0.25)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
-              Request SDK Access
-            </a>
+            <Link href="/contact" className="bg-neon-blue hover:bg-white text-[#0a0a0a] font-extrabold px-9 py-4 rounded-full text-center transition-all duration-300 shadow-[0_0_25px_rgba(212,255,50,0.25)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
+              Contact Us (Demo / Pricing)
+            </Link>
           </div>
         </div>
 
@@ -40,6 +40,7 @@ export function Footer() {
             <a href="#problem" className="hover:text-[#0a0a0a] transition-colors">Overview</a>
             <a href="#how-it-works" className="hover:text-[#0a0a0a] transition-colors">Architecture</a>
             <a href="#features" className="hover:text-[#0a0a0a] transition-colors">Capabilities</a>
+            <Link href="/contact" className="hover:text-[#0a0a0a] transition-colors">Contact Us</Link>
             <a href="https://github.com/Sachit-Juneja/integrity-net" target="_blank" rel="noopener noreferrer" className="hover:text-[#0a0a0a] transition-colors flex items-center gap-1.5">
               <Terminal className="w-4 h-4" />
               GitHub
