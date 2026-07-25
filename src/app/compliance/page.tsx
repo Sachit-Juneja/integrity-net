@@ -3,157 +3,158 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Shield, ArrowLeft, CheckCircle2, Lock, FileText, Server, Activity, Download } from "lucide-react";
+import { Shield, ArrowLeft, CheckCircle2, Lock, FileText, Server, Activity, Download, ArrowUpRight } from "lucide-react";
 
 export default function CompliancePage() {
   const domains = [
     {
       code: "CTRL-01",
       name: "Cryptographic Financial Fencing",
-      status: "PASS [VERIFIED]",
-      description: "Deterministic execution boundaries verify agent intent via multi-sig quorums before transmitting transaction instructions to clearing rails.",
-      metric: "0% Leakage under stress test",
+      status: "Verified Pass",
+      description: "Deterministic execution boundaries verify AI agent transaction intents via multi-sig quorums before transmitting instructions to bank clearing rails.",
+      metric: "0% Leakage under stress tests",
       color: "#5a7cff",
       icon: Lock,
     },
     {
       code: "CTRL-02",
       name: "Adversarial Prompt & Anomaly Shield",
-      status: "PASS [VERIFIED]",
-      description: "Real-time parsing of LLM reasoning chains to detect prompt injection, model jailbreaks, and spend volume anomalies within sub-millisecond evaluation windows.",
-      metric: "<1.2ms Avg interception latency",
-      color: "#2fcf7f",
+      status: "Verified Pass",
+      description: "Real-time parsing of LLM reasoning chains to detect prompt injection attempts, model jailbreaks, and spend volume anomalies within sub-millisecond evaluation windows.",
+      metric: "< 1.2ms Avg interception latency",
+      color: "#10b981",
       icon: Activity,
     },
     {
       code: "CTRL-03",
-      name: "Zero-Knowledge Ledgers",
-      status: "PASS [VERIFIED]",
-      description: "All transaction decisions are cryptographically certified and logged in append-only immutable databases without exposing sensitive banking metadata.",
-      metric: "100% Cryptographic verifiable audit",
+      name: "Zero-Knowledge Audit Ledgers",
+      status: "Verified Pass",
+      description: "All transaction decisions are cryptographically certified and logged in append-only immutable databases without exposing sensitive banking metadata to third parties.",
+      metric: "100% Cryptographic auditability",
       color: "#a37bff",
       icon: FileText,
     },
     {
       code: "CTRL-04",
-      name: "Multi-Region Infrastructure Isolation",
-      status: "PASS [VERIFIED]",
-      description: "SOC2 Type II validated cloud architectures featuring zero-trust micro-segmentation across US and EU staging environments.",
+      name: "Multi-Region Cloud Isolation",
+      status: "Verified Pass",
+      description: "SOC2 Type II validated architectures featuring zero-trust micro-segmentation across Tier-1 US and European cloud staging environments.",
       metric: "99.999% Historical SLA uptime",
-      color: "#f5a524",
+      color: "#f59e0b",
       icon: Server,
     },
   ];
 
   return (
-    <main className="min-h-screen bg-canvas text-ink selection:bg-[#5a7cff]/30 selection:text-white flex flex-col justify-between p-4 sm:p-8">
+    <main className="min-h-screen bg-[#f4f4f5] text-[#0a0a0a] flex flex-col justify-between p-6 md:p-12">
       
-      {/* Top Navbar inside floating console bar */}
-      <motion.div 
+      {/* Dark Island Navbar */}
+      <motion.header 
         initial={{ y: -15, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="max-w-7xl mx-auto w-full bg-surface border border-line rounded-[6px] py-4 px-6 flex items-center justify-between shadow-sm"
+        className="max-w-7xl mx-auto w-full bg-[#0e0f11] text-white rounded-[2rem] py-4 px-8 flex items-center justify-between shadow-[0_20px_45px_rgba(0,0,0,0.15)] border border-white/10"
       >
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-[4px] bg-surface-2 border border-line flex items-center justify-center text-[#5a7cff]">
+        <Link href="/" className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-xl bg-[#5a7cff]/15 border border-[#5a7cff]/30 flex items-center justify-center text-[#5a7cff]">
             <Shield className="w-4 h-4" />
           </div>
-          <span className="font-bold text-base tracking-tight text-ink font-mono">IntegrityNet_Console</span>
+          <span className="font-bold text-lg tracking-tight text-white">IntegrityNet</span>
         </Link>
         
         <Link 
           href="/" 
-          className="inline-flex items-center gap-2 text-xs font-mono font-bold text-ink-2 hover:text-ink transition-colors px-4 py-2 rounded-[4px] bg-surface-2 border border-line"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-white transition-colors px-4 py-2 rounded-xl bg-white/10 border border-white/10"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>[RETURN_TO_ARCHITECTURE]</span>
+          <span>Back to Home</span>
         </Link>
-      </motion.div>
+      </motion.header>
 
       {/* Main Compliance Header & Matrix */}
-      <div className="max-w-5xl mx-auto w-full py-16 px-4 md:px-8">
+      <div className="max-w-5xl mx-auto w-full py-16 px-4">
         
         <motion.div 
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="border-b border-line pb-12 mb-12"
+          className="border-b border-black/[0.08] pb-12 mb-12"
         >
-          <div className="flex flex-wrap items-center gap-3 mb-4 font-mono text-xs">
-            <span className="px-2.5 py-1 rounded-[3px] bg-[#2fcf7f]/15 text-[#2fcf7f] border border-[#2fcf7f]/30 font-bold uppercase flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2fcf7f] animate-ping" />
-              SOC2_TYPE_II_VERIFIED
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="px-3.5 py-1 rounded-full bg-emerald-50 text-[#10b981] border border-emerald-200 font-semibold text-xs flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#10b981]" />
+              SOC2 Type II Certified
             </span>
-            <span className="text-muted">AUDIT_PERIOD: 2025 – 2026 // THIRD_PARTY_CERTIFIED</span>
+            <span className="text-xs font-medium text-[#0a0a0a]/50">Audit Period: 2025 – 2026 • Third-Party Verified</span>
           </div>
           
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-ink mb-5 font-sans">
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-[-0.04em] leading-tight text-[#0a0a0a] mb-6">
             Live Compliance & <span className="text-[#5a7cff]">Security Matrix.</span>
           </h1>
           
-          <p className="text-ink-2 text-base sm:text-lg leading-relaxed max-w-3xl font-normal font-sans">
-            IntegrityNet is engineered from the kernel up to satisfy the strictest international financial controls and SOC2 Type II audit criteria. Below is our verified console architectural control matrix for enterprise deployments.
+          <p className="text-[#0a0a0a]/75 text-lg leading-relaxed max-w-3xl font-normal">
+            IntegrityNet is engineered from the ground up to satisfy the strictest international banking controls and SOC2 Type II criteria. Below is our verified architectural control matrix for enterprise deployments.
           </p>
           
-          <div className="mt-8 flex flex-wrap items-center gap-4 font-mono text-xs">
+          <div className="mt-8 flex flex-wrap items-center gap-4 text-sm font-semibold">
             <a 
               href="https://github.com/Sachit-Juneja/integrity-net" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#5a7cff] text-white font-semibold hover:bg-[#3f63f5] transition-colors border border-[#5a7cff]/40 shadow-sm uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#5a7cff] text-white hover:bg-[#3f63f5] transition-all shadow-[0_4px_15px_rgba(90,124,255,0.3)] hover:-translate-y-0.5"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>DOWNLOAD_AUDIT_PACKAGE_PDF</span>
+              <Download className="w-4 h-4" />
+              <span>Download Audit Package</span>
             </a>
             <Link 
               href="/contact" 
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-surface-2 hover:bg-surface-3 border border-line text-ink font-semibold transition-colors uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white text-[#0a0a0a] hover:bg-white/80 border border-black/[0.08] transition-all shadow-sm"
             >
-              <span>REQUEST_NDA_&_PEN_TEST_LOGS</span>
+              <span>Request Penetration Logs</span>
+              <ArrowUpRight className="w-4 h-4 text-[#5a7cff]" />
             </Link>
           </div>
         </motion.div>
 
         {/* Audit Domain Cards */}
-        <div className="space-y-4">
+        <div className="space-y-6">
           {domains.map((d, index) => (
             <motion.div 
               key={d.code}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="p-7 bg-surface rounded-[6px] border border-line hover:bg-surface-2 transition-colors duration-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
+              className="p-8 bg-white rounded-[2.2rem] border border-black/[0.06] shadow-[0_10px_35px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
             >
               <div className="max-w-2xl">
-                <div className="flex items-center gap-3 mb-3 font-mono text-xs">
+                <div className="flex items-center gap-3 mb-4 text-xs font-semibold">
                   <div 
-                    className="w-8 h-8 rounded-[4px] bg-surface-2 border border-line flex items-center justify-center font-bold"
+                    className="w-9 h-9 rounded-xl bg-[#f4f4f5] border border-black/5 flex items-center justify-center font-bold"
                     style={{ color: d.color }}
                   >
-                    <d.icon className="w-4 h-4" />
+                    <d.icon className="w-5 h-5" />
                   </div>
-                  <span className="font-bold px-2 py-0.5 rounded-[3px] bg-surface-2 text-ink border border-line">
-                    [{d.code}]
+                  <span className="font-bold px-3 py-1 rounded-full bg-black/[0.04] text-[#0a0a0a]/70">
+                    {d.code}
                   </span>
-                  <span className="font-bold text-[#2fcf7f] flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2fcf7f] inline" />
+                  <span className="font-semibold text-[#10b981] flex items-center gap-1">
+                    <CheckCircle2 className="w-4 h-4 text-[#10b981] inline" />
                     {d.status}
                   </span>
                 </div>
                 
-                <h3 className="text-xl font-bold tracking-tight text-ink mb-2 font-mono">
+                <h3 className="text-2xl font-bold tracking-tight text-[#0a0a0a] mb-2">
                   {d.name}
                 </h3>
-                <p className="text-ink-2 text-sm sm:text-base leading-relaxed font-normal font-sans">
+                <p className="text-[#0a0a0a]/70 text-base leading-relaxed font-normal">
                   {d.description}
                 </p>
               </div>
 
-              <div className="md:text-right shrink-0 bg-surface-2 px-4 py-3 rounded-[4px] border border-line w-full md:w-auto font-mono">
-                <div className="text-[10px] uppercase font-bold text-muted mb-1">
-                  // VERIFIED_BENCHMARK
+              <div className="md:text-right shrink-0 bg-[#f4f4f5] px-6 py-4 rounded-2xl border border-black/5 w-full md:w-auto">
+                <div className="text-xs uppercase tracking-wider font-semibold text-[#0a0a0a]/50 mb-1">
+                  Verified Benchmark
                 </div>
-                <div className="text-xs font-bold text-ink" style={{ color: d.color }}>
+                <div className="text-base font-extrabold text-[#0a0a0a]" style={{ color: d.color }}>
                   {d.metric}
                 </div>
               </div>
@@ -161,26 +162,26 @@ export default function CompliancePage() {
           ))}
         </div>
 
-        {/* Footer Security Banner */}
-        <div className="mt-16 p-8 bg-surface rounded-[6px] flex flex-col sm:flex-row items-center justify-between gap-6 border border-line relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-1.5 h-full bg-[#2fcf7f]" />
-          <div>
-            <h4 className="text-lg font-bold mb-1 tracking-tight text-ink font-mono">// NEED_DEDICATED_ON_PREMISE_ENCLAVE?</h4>
-            <p className="text-ink-2 text-sm font-sans">We provide isolated bare-metal enclaves and HSM integrations for Tier-1 banking partners.</p>
+        {/* Bottom Security Enclave Callout */}
+        <div className="mt-16 p-10 bg-[#0e0f11] text-white rounded-[2.5rem] flex flex-col sm:flex-row items-center justify-between gap-8 border border-white/10 shadow-lg relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-2 h-full bg-[#10b981]" />
+          <div className="relative z-10">
+            <h4 className="text-2xl font-extrabold mb-2 tracking-tight text-white">Need dedicated bare-metal enclaves?</h4>
+            <p className="text-white/70 text-base">We deploy isolated hardware security modules (HSMs) for Tier-1 financial institutions and enterprise ERPs.</p>
           </div>
           <Link 
             href="/contact" 
-            className="px-7 py-3 rounded-[4px] bg-[#5a7cff] text-white font-mono font-semibold text-xs uppercase tracking-wider hover:bg-[#3f63f5] transition-colors shrink-0 border border-[#5a7cff]/40 shadow-sm"
+            className="px-8 py-4 rounded-2xl bg-[#5a7cff] hover:bg-[#3f63f5] text-white font-semibold text-sm transition-all shadow-md shrink-0 relative z-10"
           >
-            SCHEDULE_ARCHITECT_CALL
+            Schedule Architect Call
           </Link>
         </div>
 
       </div>
 
-      <div className="text-center font-mono text-xs font-medium text-muted py-6 border-t border-line">
-        &copy; 2026 IntegrityNet Security Inc. // All rights reserved.
-      </div>
+      <footer className="text-center text-xs font-medium text-[#0a0a0a]/50 py-8 border-t border-black/[0.06]">
+        &copy; 2026 IntegrityNet Security Inc. All rights reserved.
+      </footer>
     </main>
   );
 }

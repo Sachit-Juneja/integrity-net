@@ -6,93 +6,87 @@ import { FileCode2, Users, ShieldHalf, Lock, Cpu, TerminalSquare } from "lucide-
 export function Features() {
   const features = [
     {
-      tag: "COMPLIANCE",
+      category: "Audit & Compliance",
       color: "#5a7cff",
-      title: "Immutable ZK Ledger",
-      description: "Every intercepted call generates an append-only zero-knowledge proof log, formatted directly for SOC2 and financial compliance audits.",
+      title: "Immutable Cryptographic Ledgers",
+      description: "Every intercepted call generates an append-only zero-knowledge audit log, formatted directly for enterprise SOC2 and financial compliance validation.",
       icon: FileCode2
     },
     {
-      tag: "MULTI_SIG_QUORUM",
-      color: "#f5a524",
+      category: "Multi-Sig Control",
+      color: "#f59e0b",
       title: "Quorum Resolution Dashboard",
-      description: "Automatically route ambiguous agent transaction intents to financial supervisors via Slack, Telegram, or our console control plane.",
+      description: "Automatically route anomalous or high-value agent transaction requests to human financial controllers via Slack, Telegram, or our interactive portal.",
       icon: Users
     },
     {
-      tag: "ADVERSARIAL_SHIELD",
-      color: "#ff4d4f",
+      category: "Runtime Defense",
+      color: "#ef4444",
       title: "Adversarial Prompt Shield",
-      description: "Real-time semantic inspection of active context windows to catch prompt injections, model backdoors, and jailbroken reasoning loops.",
+      description: "Real-time semantic parsing of active agent reasoning loops to identify prompt injection attacks, model jailbreaks, and unauthorized API parameter changes.",
       icon: ShieldHalf
     },
     {
-      tag: "HIGH_AVAILABILITY",
-      color: "#2fcf7f",
-      title: "Asynchronous Webhooks",
-      description: "Stream verified transaction approvals directly to your clearing infrastructure with guaranteed 99.999% console uptime SLA.",
+      category: "Enterprise Infrastructure",
+      color: "#10b981",
+      title: "High-Throughput Webhooks",
+      description: "Stream verified transaction confirmations directly to your clearing infrastructure and ERPs with a guaranteed 99.999% SLA uptime warranty.",
       icon: TerminalSquare
     },
     {
-      tag: "POLICY_ENGINE",
+      category: "Policy Management",
       color: "#a37bff",
       title: "Granular Velocity Limits",
-      description: "Define dynamic rolling limits per-agent, per-vendor, and per-asset class across disparate banking and exchange platforms.",
+      description: "Define rolling transactional limits and spending allowances per-agent, per-vendor, and per-asset class across disparate banking architectures.",
       icon: Lock
     },
     {
-      tag: "SDK_INTEGRATION",
+      category: "Developer Experience",
       color: "#38bdf8",
       title: "Drop-in TypeScript SDK",
-      description: "Two lines of code wrap your existing OpenAI, LangChain, or autonomous agent orchestration layers with deterministic safety boundaries.",
+      description: "Two lines of code wrap your existing OpenAI, LangChain, or custom autonomous orchestration engines with rigorous deterministic safety boundaries.",
       icon: Cpu
     }
   ];
 
   return (
-    <section id="features" className="py-28 bg-canvas border-b border-line relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+    <section id="features" className="py-28 md:py-32 bg-[#f4f4f5] relative border-t border-black/[0.05]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
         
-        <div className="mb-16">
-          <div className="text-xs font-mono uppercase text-muted tracking-widest mb-3 font-bold">
-            // 03_DEVELOPER_CAPABILITIES
+        <div className="mb-20">
+          <div className="text-sm font-semibold uppercase tracking-wider text-[#5a7cff] mb-3">
+            Developer Capabilities
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink max-w-2xl leading-tight">
-            Engineered for high-trust autonomous execution.
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.04em] text-[#0a0a0a] max-w-2xl leading-[1.05]">
+            Engineered for high-trust financial autonomy.
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feat, i) => (
             <motion.div
               key={feat.title}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: (i % 3) * 0.1 }}
-              className="p-7 bg-surface rounded-[6px] border border-line hover:bg-surface-2 transition-colors duration-200 flex flex-col justify-between"
+              className="p-9 bg-white rounded-[2.2rem] border border-black/[0.06] shadow-[0_10px_35px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.09)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-8">
                   <div 
-                    className="w-10 h-10 rounded-[4px] bg-surface-2 border border-line flex items-center justify-center font-mono"
+                    className="w-12 h-12 rounded-2xl bg-[#f4f4f5] border border-black/5 flex items-center justify-center group-hover:bg-[#0e0f11] transition-all duration-300"
                     style={{ color: feat.color }}
                   >
-                    <feat.icon className="w-5 h-5" />
+                    <feat.icon className="w-6 h-6" />
                   </div>
-                  <span 
-                    className="text-[10px] font-mono font-bold tracking-wider px-2.5 py-1 rounded-[3px] border"
-                    style={{ 
-                      color: feat.color, 
-                      borderColor: `color-mix(in srgb, ${feat.color} 30%, transparent)`,
-                      backgroundColor: `color-mix(in srgb, ${feat.color} 12%, transparent)` 
-                    }}
-                  >
-                    [{feat.tag}]
+                  <span className="text-xs font-semibold tracking-tight px-3 py-1 rounded-full bg-black/[0.04] text-[#0a0a0a]/60">
+                    {feat.category}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold mb-2 tracking-tight text-ink font-mono">{feat.title}</h3>
-                <p className="text-ink-2 text-sm leading-relaxed font-normal">
+                
+                <h3 className="text-xl font-bold mb-3 tracking-tight text-[#0a0a0a]">{feat.title}</h3>
+                <p className="text-[#0a0a0a]/70 text-base leading-relaxed font-normal">
                   {feat.description}
                 </p>
               </div>
